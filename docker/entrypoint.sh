@@ -33,6 +33,13 @@ fi
 
 chown -R www-data:www-data storage bootstrap/cache
 
+# Ensure .env exists for public/index.php's cPanel-style mount check (config:cache uses container env vars)
+if [ ! -f .env ]; then
+    touch .env
+    chown www-data:www-data .env
+    chmod 640 .env
+fi
+
 # Create public/storage symlink if absent
 php artisan storage:link --force >/dev/null 2>&1 || true
 
