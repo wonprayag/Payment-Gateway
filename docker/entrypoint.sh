@@ -3,6 +3,9 @@ set -euo pipefail
 
 cd /var/www/html
 
+export HOME=/tmp
+export PGSSLCERT=/tmp/nonexistent
+
 PORT="${PORT:-10000}"
 sed "s/__PORT__/${PORT}/g" /etc/nginx/http.d/default.conf.template > /etc/nginx/http.d/default.conf
 
