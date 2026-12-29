@@ -1,0 +1,65 @@
+services:
+  - type: web
+    name: upi-gateway
+    runtime: docker
+    plan: free
+    healthCheckPath: /up
+    autoDeploy: true
+    envVars:
+      - key: APP_NAME
+        value: "UPI Gateway"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_TIMEZONE
+        value: Asia/Kolkata
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: error
+      - key: TRUSTED_PROXIES
+        value: "10.0.0.0/8,100.64.0.0/10,172.16.0.0/12,127.0.0.1/8"
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        fromDatabase:
+          name: upi-gateway-db
+          property: connectionString
+      - key: DB_SSLMODE
+        value: require
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_ENCRYPT
+        value: "true"
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: SESSION_HTTP_ONLY
+        value: "true"
+      - key: SESSION_SAME_SITE
+        value: lax
+      - key: CACHE_STORE
+        value: database
+      - key: CACHE_LIMITER
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: ALLOW_REGISTRATION
+        value: "true"
+      - key: GATEWAY_PROVIDER_TIMEZONE
+        value: Asia/Kolkata
+      - key: GATEWAY_VERIFICATION_NODE_ID
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+
+databases:
+  - type: pserv
+    name: upi-gateway-db
+    plan: free
+    databaseName: upi_gateway
+    user: upi_gateway
