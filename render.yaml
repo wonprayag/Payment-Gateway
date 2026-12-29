@@ -58,8 +58,7 @@ services:
         sync: false
 
 databases:
-  - type: pserv
-    name: upi-gateway-db
+  - name: upi-gateway-db
     plan: free
     databaseName: upi_gateway
     user: upi_gateway
